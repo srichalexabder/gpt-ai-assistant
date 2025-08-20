@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打造你的 AI 穿搭軍師：從零到一撰寫「Style Master」App 開發規格書</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">👗</span>
+                <span class="brand-text">Style Master</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#section-preface" class="nav-link">前言</a>
+                <a href="#section-part1" class="nav-link">需求解構</a>
+                <a href="#section-part2" class="nav-link">架構設計</a>
+                <a href="#section-part3" class="nav-link">開發規格書</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">AI 穿搭應用開發指南</div>
+            <h1 class="hero-title">打造你的 AI 穿搭軍師</h1>
+            <p class="hero-subtitle">從零到一撰寫「Style Master」App 開發規格書</p>
+            <div class="hero-buttons">
+                <a href="#section-part3" class="btn btn-primary">查看開發規格書</a>
+                <a href="#section-preface" class="btn btn-secondary">開始閱讀</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <div class="card-icon">📱</div>
+                <div class="card-text">AI 圖像識別</div>
+            </div>
+            <div class="floating-card card-2">
+                <div class="card-icon">🎨</div>
+                <div class="card-text">智能搭配推薦</div>
+            </div>
+            <div class="floating-card card-3">
+                <div class="card-icon">💡</div>
+                <div class="card-text">情境化建議</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="toc-section">
+            <div class="toc">
+                <h3>目錄</h3>
+                <ul>
+                    <li><a href="#section-preface">前言：為何一份精準的開發規格書是 AI 時代的溝通聖經？</a></li>
+                    <li>
+                        <a href="#section-part1">第一部分：需求解構 — 洞察「穿搭」背後的心理與市場缺口</a>
+                        <ul>
+                            <li><a href="#section-part1-1">用戶痛點的深層心理學</a></li>
+                            <li><a href="#section-part1-2">市場現況與機會分析</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#section-part2">第二部分：架構設計 — 搭建「Style Master」的技術骨架</a>
+                        <ul>
+                            <li><a href="#section-part2-1">系統架構 (System Architecture)</a></li>
+                            <li><a href="#section-part2-2">AI/ML 模型整合策略</a></li>
+                            <li><a href="#section-part2-3">UI/UX 設計原則與流程</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#section-part3">第三部分：最終交付 — 專業級「Style Master」英文開發規格書</a>
+                        <ul>
+                            <li><a href="#spec-overview">1. Project Overview</a></li>
+                            <li><a href="#spec-architecture">2. System Architecture</a></li>
+                            <li><a href="#spec-uiux">3. User Interface & User Experience Flow</a></li>
+                            <li><a href="#spec-functionality">4. Core Functionality & Logic</a></li>
+                            <li><a href="#spec-tech-stack">5. Technology Stack Recommendation</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <section id="section-preface" class="content-section">
+            <h2>前言：為何一份精準的開發規格書是 AI 時代的溝通聖經？</h2>
+            
+            <div class="highlight-box">
+                <div class="highlight-icon">🤔</div>
+                <div class="highlight-content">
+                    <h4>現代困境</h4>
+                    <p>衣櫥裡塞滿了各式各樣的服飾，卻總在每個清晨，為了一個看似簡單的問題——「今天穿什麼？」——而陷入沉思與焦慮。</p>
+                </div>
+            </div>
+
+            <p>在這個凡事講求效率、資訊爆炸的時代，我們面臨著一個普遍的現代困境：衣櫥裡塞滿了各式各樣的服飾，卻總在每個清晨，為了一個看似簡單的問題——「今天穿什麼？」——而陷入沉思與焦慮。這不僅僅是時間的無謂浪費，更是一種持續性的「決策疲勞」(Decision Fatigue)，悄悄地消耗著我們寶貴的心智能量。</p>
+
+            <p>人工智慧（AI）的浪潮，為這個古老的難題帶來了全新的解方。AI 穿搭應用程式（App）的出現，其目標遠不止於成為一個數位化的衣櫥。它旨在化身為一位全天候待命的個人造型師，能夠深刻理解我們的個人風格、即時洞察我們的情緒波動，並精準匹配我們即將參與的各種生活場景。</p>
+
+            <div class="insight-card">
+                <h4>💡 核心洞察</h4>
+                <p>從一個絕妙的「想法」到一個功能完善、體驗流暢的「產品」，中間橫亙著一道巨大的鴻溝。要跨越這道鴻溝，我們需要一座堅實的橋樑，而這座橋樑，就是一份清晰、詳盡、邏輯嚴謹的<strong>開發規格文件</strong>。</p>
+            </div>
+
+            <p>本文的目的，正是要以開發一款名為<strong>「穿搭達人 (Style Master)」</strong>的 AI 穿搭 App 為具體實例，引導讀者走過從需求分析到技術實現的全過程。我們將一步步地拆解需求，深入思考其背後的技術架構，並最終產出一份專業、完整、可直接交付給任何開發實體的英文開發規格書。</p>
+        </section>
+
+        <section id="section-part1" class="content-section">
+            <h2>第一部分：需求解構 — 洞察「穿搭」背後的心理與市場缺口</h2>
+            
+            <p>在著手編寫任何程式碼或設計任何介面之前，首要任務是確立產品的核心價值與市場定位。一個成功的 App 不僅僅是功能的堆砌，更是對用戶深層需求的精準回應。</p>
+
+            <div id="section-part1-1" class="subsection">
+                <h3>用戶痛點的深層心理學</h3>
+                
+                <div class="psychology-grid">
+                    <div class="psychology-card">
+                        <div class="psychology-icon">🧠</div>
+                        <h4>決策疲勞 (Decision Fatigue)</h4>
+                        <p>人類每天做決策的能力是有限的。選擇穿搭是一項典型的高消耗心智任務。「Style Master」的核心價值之一，就是成為一個決策過濾器，將無限的組合可能性縮減為幾個高度相關的優質選項。</p>
+                    </div>
+                    
+                    <div class="psychology-card">
+                        <div class="psychology-icon">👔</div>
+                        <h4>著裝認知 (Enclothed Cognition)</h4>
+                        <p>衣著不僅影響別人對我們的看法，更會深刻影響我們自身的心理狀態和行為表現。當 App 為用戶的「重要會議」推薦一套剪裁合身的西裝時，它不僅是在提供一個外觀方案，更是在賦予用戶一種心理上的「裝備」。</p>
+                    </div>
+                    
+                    <div class="psychology-card">
+                        <div class="psychology-icon">🌈</div>
+                        <h4>多巴胺穿搭 (Dopamine Dressing)</h4>
+                        <p>利用鮮豔的色彩和令人愉悅的服裝風格來提升情緒。當用戶輸入「今天感覺有點憂鬱，但想振作起來」時，App 應策略性地推薦色彩明亮、款式活潑的單品，成為一個輕量級的情緒管理夥伴。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-part1-2" class="subsection">
+                <h3>市場現況與機會分析</h3>
+                
+                <div class="market-analysis">
+                    <h4>現有 App 類型盤點</h4>
+                    
+                    <div class="app-types">
+                        <div class="app-type-card">
+                            <div class="app-type-icon">📱</div>
+                            <h5>衣櫥管理型</h5>
+                            <p>幫助用戶將實體衣物數位化，強項在於精細的衣物分類、標籤管理、穿著次數統計等，但搭配建議功能相對較弱。</p>
+                            <div class="app-examples">代表：盡简衣橱、Acloset</div>
+                        </div>
+                        
+                        <div class="app-type-card">
+                            <div class="app-type-icon">🔮</div>
+                            <h5>AI 虛擬試穿型</h5>
+                            <p>重點在於解決「網購」痛點，讓用戶在購買前「試穿」他們尚未擁有的衣物。技術核心是圖像生成和 3D 建模。</p>
+                            <div class="app-examples">代表：Google Doppl</div>
+                        </div>
+                        
+                        <div class="app-type-card">
+                            <div class="app-type-icon">👥</div>
+                            <h5>社群搭配分享型</h5>
+                            <p>更像是一個時尚社群平台，用戶可以創建搭配作品並與其他用戶分享、交流，重點在於風格的探索和社群互動。</p>
+                            <div class="app-examples">代表：Combyne</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="positioning-section">
+                    <h4>「Style Master」的獨特定位</h4>
+                    
+                    <div class="usp-grid">
+                        <div class="usp-card">
+                            <div class="usp-icon">🎯</div>
+                            <h5>超個人化</h5>
+                            <p>推薦引擎嚴格限定在使用戶已經擁有的衣物範圍內，解決「我擁有的這些，到底該怎麼搭？」這個更根本、更高頻的痛點。</p>
+                        </div>
+                        
+                        <div class="usp-card">
+                            <div class="usp-icon">🎭</div>
+                            <h5>情境驅動</h5>
+                            <p>引入「心情」和「場合」兩個關鍵的動態變數，使推薦是即時的、高度情境化的。同一件白襯衫在不同情境下會被搭配上完全不同的下裝和配飾。</p>
+                        </div>
+                        
+                        <div class="usp-card">
+                            <div class="usp-icon">♻️</div>
+                            <h5>閉環生態</h5>
+                            <p>打造一個提升衣櫥利用率的完整閉環，從衣物數位化管理到智能情境推薦，再到穿搭日曆記錄，幫助用戶真正實現「物盡其用」。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-part2" class="content-section">
+            <h2>第二部分：架構設計 — 搭建「Style Master」的技術骨架</h2>
+            
+            <p>這是本份報告的技術核心與重點所在。我們將投入最大篇幅，將前一部分解構出的抽象功能需求，轉化為具體的技術模組、數據流程與設計原則。</p>
+
+            <div id="section-part2-1" class="subsection">
+                <h3>系統架構 (System Architecture)</h3>
+                
+                <div class="architecture-overview">
+                    <h4>分層設計理念</h4>
+                    <p>我們將系統劃分為三個邏輯層次，這種做法的好處在於「關注點分離」，使得每一層都可以獨立開發、測試和替換。</p>
+                    
+                    <div class="architecture-layers">
+                        <div class="layer-card">
+                            <div class="layer-icon">📱</div>
+                            <h5>表現層 (Presentation Layer)</h5>
+                            <p>用戶直接互動的客戶端 App (iOS/Android)，負責呈現數據和捕捉用戶輸入，是系統的「臉面」。</p>
+                        </div>
+                        
+                        <div class="layer-card">
+                            <div class="layer-icon">🧠</div>
+                            <h5>業務邏輯層 (Business Logic Layer)</h5>
+                            <p>系統的「大腦」，通常部署在後端伺服器。處理所有核心業務規則，如用戶認證、衣櫥管理、以及最重要的搭配推薦邏輯。</p>
+                        </div>
+                        
+                        <div class="layer-card">
+                            <div class="layer-icon">💾</div>
+                            <h5>數據層 (Data Layer)</h5>
+                            <p>系統的「記憶」，負責數據的持久化存儲和檢索。包括結構化數據庫和非結構化數據存儲。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-flow-section">
+                    <h4>數據流詳解</h4>
+                    
+                    <div class="scenario-cards">
+                        <div class="scenario-card">
+                            <h5>🆕 場景一：新增一件衣物</h5>
+                            <div class="flow-steps">
+                                <div class="step">
+                                    <span class="step-number">1</span>
+                                    <p>用戶拍照或選擇圖片</p>
+                                </div>
+                                <div class="step">
+                                    <span class="step-number">2</span>
+                                    <p>圖片上傳到雲端儲存</p>
+                                </div>
+                                <div class="step">
+                                    <span class="step-number">3</span>
+                                    <p>AI 服務分析圖片屬性</p>
+                                </div>
+                                <div class="step">
+                                    <span class="step-number">4</span>
+                                    <p>結構化數據存入資料庫</p>
+                                </div>
+                                <div class="step">
+                                    <span class="step-number">5</span>
+                                    <p>返回預填寫表單供確認</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="scenario-card">
+                            <h5>✨ 場景二：請求搭配建議</h5>
+                            <div class="flow-steps">
+                                <div class="step">
+                                    <span class="step-number">1</span>
+                                    <p>用戶選擇心情和場合</p>
+                                </div>
+                                <div class="step">
+                                    <span class="step-number">2</span>
+                                    <p>檢索用戶衣櫥數據</p>
+                                </div>
+                                <div class="step">
+                                    <span class="step-number">3</span>
+                                    <p>執行多階段推薦算法</p>
+                                </div>
+                                <div class="step">
+                                    <span class="step-number">4</span>
+                                    <p>返回衣物 ID 組合</p>
+                                </div>
+                                <div class="step">
+                                    <span class="step-number">5</span>
+                                    <p>前端渲染視覺化拼貼</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-part2-2" class="subsection">
+                <h3>AI/ML 模型整合策略</h3>
+                
+                <p>AI 是「Style Master」的靈魂，但我們需要策略性地選擇和整合模型，以在成本、性能和用戶體驗之間取得平衡。我們的策略是「借力打力」，優先使用成熟的雲端 AI API。</p>
+                
+                <div class="ai-models">
+                    <div class="model-card">
+                        <div class="model-icon">👁️</div>
+                        <h4>圖像識別模型</h4>
+                        <div class="model-features">
+                            <div class="feature">
+                                <strong>背景移除：</strong>自動將雜亂背景的衣物照片處理成「商品級」圖片
+                            </div>
+                            <div class="feature">
+                                <strong>屬性標籤化：</strong>識別類別、顏色、材質、風格、圖案等核心屬性
+                            </div>
+                        </div>
+                        <div class="model-deployment">
+                            <strong>部署方式：</strong>雲端 API 模式 (Google Cloud Vision API)
+                        </div>
+                    </div>
+                    
+                    <div class="model-card">
+                        <div class="model-icon">💬</div>
+                        <h4>自然語言處理模型</h4>
+                        <div class="model-features">
+                            <div class="feature">
+                                <strong>情感分析：</strong>識別文本中的核心情緒（正面、負面、中性）
+                            </div>
+                            <div class="feature">
+                                <strong>意圖識別：</strong>提取關鍵詞和意圖，轉換為結構化標籤
+                            </div>
+                        </div>
+                        <div class="model-deployment">
+                            <strong>選型考量：</strong>集成 GPT 系列或 Gemini 處理複雜語句
+                        </div>
+                    </div>
+                    
+                    <div class="model-card full-width">
+                        <div class="model-icon">🎯</div>
+                        <h4>推薦引擎 (核心算法)</h4>
+                        <div class="recommendation-stages">
+                            <div class="stage">
+                                <h5>第一層：規則過濾</h5>
+                                <p>基於場合和季節的硬性約束，排除明顯不合適的選項</p>
+                            </div>
+                            <div class="stage">
+                                <h5>第二層：候選集評分</h5>
+                                <p>根據心情為候選衣物打分，引入個性化偏好權重</p>
+                            </div>
+                            <div class="stage">
+                                <h5>第三層：搭配組合與優化</h5>
+                                <p>組合單品並進行兼容性檢查，確保色彩和諧與風格一致</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-part2-3" class="subsection">
+                <h3>UI/UX 設計原則與流程</h3>
+                
+                <p>卓越的技術架構需要一個直觀、流暢的用戶界面來呈現。我們的 UI/UX 設計將遵循「簡化輸入，豐富輸出」的核心原則。</p>
+                
+                <div class="ux-journey">
+                    <h4>用戶旅程地圖</h4>
+                    <div class="journey-steps">
+                        <div class="journey-step">
+                            <div class="journey-icon">🔍</div>
+                            <h5>認知與下載</h5>
+                            <p>通過應用商店、社交媒體廣告或口碑推薦了解「Style Master」</p>
+                        </div>
+                        <div class="journey-step">
+                            <div class="journey-icon">👋</div>
+                            <h5>首次引導</h5>
+                            <p>通過簡潔的滑動卡片，在 30 秒內理解 App 核心功能</p>
+                        </div>
+                        <div class="journey-step">
+                            <div class="journey-icon">📝</div>
+                            <h5>註冊與衣物錄入</h5>
+                            <p>簡化註冊流程，引導用戶錄入第一批衣物（5-10 件）</p>
+                        </div>
+                        <div class="journey-step">
+                            <div class="journey-icon">🔄</div>
+                            <h5>日常使用</h5>
+                            <p>每天快速輸入心情和場合，點擊生成，查看推薦</p>
+                        </div>
+                        <div class="journey-step">
+                            <div class="journey-icon">📈</div>
+                            <h5>反饋與成長</h5>
+                            <p>保存喜歡的搭配，提供反饋數據優化未來推薦</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-screens">
+                    <h4>關鍵畫面設計</h4>
+                    <div class="screen-grid">
+                        <div class="screen-card">
+                            <div class="screen-icon">🏠</div>
+                            <h5>衣櫥主頁</h5>
+                            <p>頂部心情與場合輸入框，下方衣物縮略圖網格，支持篩選和排序</p>
+                        </div>
+                        <div class="screen-card">
+                            <div class="screen-icon">➕</div>
+                            <h5>新增衣物流程</h5>
+                            <p>精靈式引導，AI 分析後直接跳轉到預填寫詳情頁</p>
+                        </div>
+                        <div class="screen-card">
+                            <div class="screen-icon">✨</div>
+                            <h5>搭配結果展示</h5>
+                            <p>視覺化拼貼畫呈現，提供保存、重新生成和記錄穿著功能</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-part3" class="content-section spec-section">
+            <h2>第三部分：最終交付 — 專業級「Style Master」英文開發規格書</h2>
+            
+            <div class="spec-header">
+                <h3>Developer Specification: Style Master</h3>
+                <div class="spec-meta">
+                    <span><strong>Project:</strong> Style Master - AI-Powered Personal Stylist App</span>
+                    <span><strong>Version:</strong> 1.0</span>
+                    <span><strong>Date:</strong> 2025-01-20</span>
+                </div>
+            </div>
+
+            <div id="spec-overview" class="spec-subsection">
+                <h4>1. Project Overview</h4>
+                
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <h5>1.1. Core Concept</h5>
+                        <p>Style Master is a mobile application for <code>iOS and Android</code> designed to function as a user's personal AI stylist. The app allows users to digitize their entire wardrobe by <code>taking or uploading photos of their clothes</code>. Based on user input for their <code>daily mood</code> and <code>scheduled event/occasion</code>, the app's AI engine will <code>automatically generate and recommend a complete, stylish outfit</code> composed entirely of items from the user's own virtual closet.</p>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <h5>1.2. Target Audience</h5>
+                        <p>The primary target audience consists of style-conscious yet practical individuals, typically aged 20-40, who own a moderate to large wardrobe but often experience decision fatigue when choosing daily outfits. They value efficiency, seek to express their personality through fashion, and are interested in making more sustainable use of the clothes they already own.</p>
+                    </div>
+                    
+                    <div class="overview-card full-width">
+                        <h5>1.3. Competitive Edge</h5>
+                        <div class="competitive-advantages">
+                            <div class="advantage">
+                                <strong>🎯 Hyper-Personalization:</strong> Recommendations strictly limited to user's existing wardrobe
+                            </div>
+                            <div class="advantage">
+                                <strong>🎭 Context-Driven:</strong> Dynamic recommendations based on mood and occasion
+                            </div>
+                            <div class="advantage">
+                                <strong>♻️ Closed-Loop Ecosystem:</strong> Complete wardrobe utilization and sustainability focus
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="spec-architecture" class="spec-subsection">
+                <h4>2. System Architecture</h4>
+                
+                <div class="architecture-diagram">
+                    <div class="arch-component client">
+                        <h5>📱 Client (iOS/Android App)</h5>
+                        <p>Flutter-based cross-platform application</p>
+                    </div>
+                    <div class="arch-arrow">↕️</div>
+                    <div class="arch-component gateway">
+                        <h5>🚪 API Gateway</h5>
+                        <p>Request routing, authentication, rate limiting</p>
+                    </div>
+                    <div class="arch-arrow">↕️</div>
+                    <div class="arch-services">
+                        <div class="service">
+                            <h6>👤 User Service</h6>
+                            <p>Registration, login, profile management</p>
+                        </div>
+                        <div class="service">
+                            <h6>👗 Wardrobe Service</h6>
+                            <p>Garment CRUD operations</p>
+                        </div>
+                        <div class="service">
+                            <h6>🎯 Recommendation Service</h6>
+                            <p>Core outfit recommendation algorithm</p>
+                        </div>
+                    </div>
+                    <div class="arch-arrow">↕️</div>
+                    <div class="arch-data">
+                        <div class="data-store">
+                            <h6>🗄️ PostgreSQL</h6>
+                            <p>Structured data</p>
+                        </div>
+                        <div class="data-store">
+                            <h6>🔍 Vector DB</h6>
+                            <p>Image embeddings</p>
+                        </div>
+                        <div class="data-store">
+                            <h6>☁️ Cloud Storage</h6>
+                            <p>Image files</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-models">
+                    <h5>2.3. Data Models (Schema)</h5>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Table</th>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-group">
+                                    <td rowspan="5"><strong>Users</strong></td>
+                                    <td><code>user_id</code></td>
+                                    <td><code>UUID</code></td>
+                                    <td>Primary Key</td>
+                                </tr>
+                                <tr>
+                                    <td><code>email</code></td>
+                                    <td><code>String</code></td>
+                                    <td>User login email (unique)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>hashed_password</code></td>
+                                    <td><code>String</code></td>
+                                    <td>Hashed password for local auth</td>
+                                </tr>
+                                <tr>
+                                    <td><code>auth_provider</code></td>
+                                    <td><code>String</code></td>
+                                    <td>e.g., 'google', 'apple', 'local'</td>
+                                </tr>
+                                <tr>
+                                    <td><code>created_at</code></td>
+                                    <td><code>Timestamp</code></td>
+                                    <td>User creation timestamp</td>
+                                </tr>
+                                <tr class="table-group">
+                                    <td rowspan="10"><strong>Garments</strong></td>
+                                    <td><code>garment_id</code></td>
+                                    <td><code>UUID</code></td>
+                                    <td>Primary Key</td>
+                                </tr>
+                                <tr>
+                                    <td><code>user_id</code></td>
+                                    <td><code>UUID</code></td>
+                                    <td>Foreign Key to Users</td>
+                                </tr>
+                                <tr>
+                                    <td><code>original_image_url</code></td>
+                                    <td><code>String</code></td>
+                                    <td>URL to original image in cloud storage</td>
+                                </tr>
+                                <tr>
+                                    <td><code>processed_image_url</code></td>
+                                    <td><code>String</code></td>
+                                    <td>URL to background-removed image</td>
+                                </tr>
+                                <tr>
+                                    <td><code>category</code></td>
+                                    <td><code>Enum</code></td>
+                                    <td>'Top', 'Bottom', 'Dress', 'Outerwear', 'Shoes', 'Accessory'</td>
+                                </tr>
+                                <tr>
+                                    <td><code>colors</code></td>
+                                    <td><code>Array[String]</code></td>
+                                    <td>Dominant colors (hex codes) from AI</td>
+                                </tr>
+                                <tr>
+                                    <td><code>tags</code></td>
+                                    <td><code>Array[String]</code></td>
+                                    <td>AI-generated and user-added tags</td>
+                                </tr>
+                                <tr>
+                                    <td><code>seasons</code></td>
+                                    <td><code>Array[Enum]</code></td>
+                                    <td>'Spring', 'Summer', 'Autumn', 'Winter'</td>
+                                </tr>
+                                <tr>
+                                    <td><code>last_worn_date</code></td>
+                                    <td><code>Date</code></td>
+                                    <td>Updated when outfit is logged. Nullable.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="spec-uiux" class="spec-subsection">
+                <h4>3. User Interface (UI) & User Experience (UX) Flow</h4>
+                
+                <div class="user-flow">
+                    <h5>3.1. User Flow Diagram</h5>
+                    <div class="flow-diagram">
+                        <div class="flow-step">App Launch</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Onboarding</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Sign Up/Log In</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">Main Closet View</div>
+                        <div class="flow-branches">
+                            <div class="flow-branch">
+                                <div class="flow-step">Add Item</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-step">AI Analysis</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-step">Review & Save</div>
+                            </div>
+                            <div class="flow-branch">
+                                <div class="flow-step">Input Mood/Event</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-step">Generate Outfit</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-step">View Recommendation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="screen-breakdown">
+                    <h5>3.2. Screen Breakdown & Platform-Specific Notes</h5>
+                    
+                    <div class="screen-details">
+                        <div class="screen-detail">
+                            <h6>📱 Main Closet View</h6>
+                            <div class="screen-features">
+                                <p><strong>UI Components:</strong> Prominent header for Mood and Event input, filterable grid of garment thumbnails, primary CTA: "✨ Generate My Outfit"</p>
+                                <div class="platform-notes">
+                                    <div class="platform-note">
+                                        <strong>iOS:</strong> Bottom tab bar for main navigation, '+' icon in top-right for Add Item
+                                    </div>
+                                    <div class="platform-note">
+                                        <strong>Android:</strong> Bottom navigation bar, prominent FAB for Add Item
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="screen-detail">
+                            <h6>➕ Add/Edit Garment View</h6>
+                            <div class="screen-features">
+                                <p><strong>UI Components:</strong> Large image preview area, editable fields pre-filled by AI, Save and Delete buttons</p>
+                                <p><strong>UX Goal:</strong> "Magical" experience - user takes photo, app handles the rest</p>
+                            </div>
+                        </div>
+                        
+                        <div class="screen-detail">
+                            <h6>✨ Outfit Recommendation View</h6>
+                            <div class="screen-features">
+                                <p><strong>UI Components:</strong> Clean canvas displaying garment collage, action toolbar with Save Outfit, Regenerate, and Log Wear buttons</p>
+                                <p><strong>Interaction:</strong> Tap individual items to see details or swap with similar items</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="spec-functionality" class="spec-subsection">
+                <h4>4. Core Functionality & Logic (Pseudocode)</h4>
+                
+                <div class="pseudocode-section">
+                    <h5>4.1. Image Analysis on Upload</h5>
+                    <div class="code-block">
+                        <pre><code>function handleGarmentUpload(imageFile, userId):
+  // 1. Upload image to cloud storage
+  originalURL = CloudStorage.upload(imageFile, `users/${userId}/originals/`)
+  
+  // 2. Trigger asynchronous AI processing job
+  jobPayload = { "imageURL": originalURL, "userId": userId }
+  AIQueue.enqueue("image_analysis", jobPayload)
+
+  // 3. Return pending state to client
+  return { "status": "processing" }
+
+// --- In separate worker process ---
+function processImageAnalysisJob(payload):
+  // 1. Call AI Vision Service
+  analysisResult = AIVisionAPI.processFashionImage(payload.imageURL)
+  
+  // 2. Save results to database
+  newGarment = {
+    user_id: payload.userId,
+    original_image_url: payload.imageURL,
+    ...analysisResult
+  }
+  Database.Garments.insert(newGarment)
+
+  // 3. Notify client
+  NotificationService.send(payload.userId, "garment_processed", newGarment)</code></pre>
+                    </div>
+                </div>
+
+                <div class="pseudocode-section">
+                    <h5>4.2. Outfit Recommendation Algorithm</h5>
+                    <div class="code-block">
+                        <pre><code>function generateOutfit(userId, mood, event):
+  // 1. Fetch user's wardrobe and preferences
+  userCloset = Database.Garments.findByUser(userId)
+  userPrefs = Database.UserPreferences.findByUser(userId)
+
+  // 2. STAGE 1: RULE-BASED FILTERING (Hard Constraints)
+  eventRules = Config.getRulesForEvent(event)
+  candidatePool = userCloset.filter(item => eventRules.isSatisfiedBy(item))
+                           .filter(item => isSeasonallyAppropriate(item))
+                           .filter(item => notWornRecently(item, 7_days))
+
+  // 3. STAGE 2: CANDIDATE SCORING (Soft Constraints)
+  moodMappings = Config.getMoodMappings(mood)
+  scoredCandidates = candidatePool.map(item => {
+    let score = calculateMoodScore(item, moodMappings) + 
+                calculatePreferenceScore(item, userPrefs)
+    item.score = score
+    return item
+  })
+
+  // 4. STAGE 3: OUTFIT ASSEMBLY & OPTIMIZATION
+  let tops = scoredCandidates.filter(i => i.category == 'Top').sortBy('score', 'desc')
+  let bottoms = scoredCandidates.filter(i => i.category == 'Bottom').sortBy('score', 'desc')
+  let shoes = scoredCandidates.filter(i => i.category == 'Shoes').sortBy('score', 'desc')
+
+  // Find compatible outfit using backtracking
+  for top in tops:
+    for bottom in bottoms:
+      for shoe in shoes:
+        outfit = [top, bottom, shoe]
+        if checkColorCompatibility(outfit) and checkStyleConsistency(outfit):
+          logOutfitGeneration(userId, outfit, mood, event)
+          return outfit.map(item => item.garment_id)
+
+  return Error("Could not generate suitable outfit")</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div id="spec-tech-stack" class="spec-subsection">
+                <h4>5. Technology Stack Recommendation</h4>
+                
+                <div class="tech-stack-table">
+                    <table class="tech-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Technology</th>
+                                <th>Rationale</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Mobile Frontend</strong></td>
+                                <td><strong>Flutter</strong></td>
+                                <td>Single codebase for iOS and Android, rich widget library, near-native performance</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Backend</strong></td>
+                                <td><strong>Python (FastAPI)</strong></td>
+                                <td>AI/ML lingua franca, seamless integration with data science libraries, automatic OpenAPI docs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Database</strong></td>
+                                <td><strong>PostgreSQL + pgvector</strong></td>
+                                <td>Robust relational database with vector similarity search capabilities</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AI/ML Services</strong></td>
+                                <td><strong>Google Cloud Vision API + OpenAI GPT-4o</strong></td>
+                                <td>Mature image analysis service + state-of-the-art multimodal language model</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cloud Storage</strong></td>
+                                <td><strong>AWS S3 / Google Cloud Storage</strong></td>
+                                <td>Industry-standard object storage with high durability and scalability</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Deployment</strong></td>
+                                <td><strong>Docker + Kubernetes + GitHub Actions</strong></td>
+                                <td>Containerization, orchestration, and automated CI/CD pipeline</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="conclusion-section">
+            <div class="conclusion-content">
+                <h3>🎯 總結</h3>
+                <p>這份開發規格書為「Style Master」提供了完整的技術藍圖，從用戶心理學洞察到具體的系統架構設計，再到詳細的實現邏輯。無論是交付給人類開發團隊還是 AI 開發助手，這份文件都能確保最終產品精準地實現我們的願景：打造一個真正智能、個人化的 AI 穿搭助手。</p>
+                
+                <div class="next-steps">
+                    <h4>下一步行動</h4>
+                    <div class="action-items">
+                        <div class="action-item">
+                            <span class="action-icon">🚀</span>
+                            <span>開始 MVP 開發，優先實現核心功能</span>
+                        </div>
+                        <div class="action-item">
+                            <span class="action-icon">🧪</span>
+                            <span>建立 AI 模型測試環境</span>
+                        </div>
+                        <div class="action-item">
+                            <span class="action-icon">👥</span>
+                            <span>組建跨功能開發團隊</span>
+                        </div>
+                        <div class="action-item">
+                            <span class="action-icon">📊</span>
+                            <span>設計用戶測試和數據收集策略</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="brand-icon">👗</span>
+                <span class="brand-text">Style Master</span>
+            </div>
+            <p class="footer-text">AI 驅動的個人穿搭助手開發指南</p>
+            <div class="footer-links">
+                <a href="#section-preface">前言</a>
+                <a href="#section-part1">需求解構</a>
+                <a href="#section-part2">架構設計</a>
+                <a href="#section-part3">開發規格書</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
